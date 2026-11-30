@@ -266,6 +266,13 @@ with `evidence`, `threshold90`, `threshold1`, `worker` and `rpc`. These generate
 never need a Caddy or LuCI process. The worker fixture executes the actual
 continuous worker with a local fixture-options file and a short check interval.
 
+`notification-worker-resources-router.sh MODULE_DIR TEST_DIR` runs the actual
+worker for 128 accelerated rounds using private `/tmp` UCI and notification
+state. Copy `notification-worker-resources.uc` into `TEST_DIR` and the production
+manager modules into `MODULE_DIR`. It verifies fresh check timestamps and bounded
+file descriptor/RSS growth after warmup, including the recursive UCI/certificate
+closures. It never changes installed services or sends notifications.
+
 For explicitly authorized controlled notifications, run
 `python3 tests/webhook-receiver.py /tmp/luci-caddy-ticket09-received.jsonl` on
 the host and establish only `ssh -N -R 29082:127.0.0.1:29082 router.home`.
